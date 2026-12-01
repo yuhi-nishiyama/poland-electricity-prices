@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/electricity-analysis.yml'
       - 'scripts/run_research.py'
+      - 'scripts/fetch_monthly_energy.py'
+      - '*.ipynb'
+      - 'data/monthly_energy_snapshot_2024_2025.csv'
   schedule:
     - cron: '17 2 25 * *'
 permissions:
@@ -35,6 +38,9 @@ jobs:
             energy-charts-2024-2025-v1-
       - name: Execute notebooks with rate limiting and cached prices
         run: python scripts/run_research.py
+      - name: Build separate monthly API dataset
+        if: success() || failure()
+        run: python scripts/fetch_monthly_energy.py
       - name: Upload analysis and execution status
         if: always()
         uses: actions/upload-artifact@v4
