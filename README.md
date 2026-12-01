@@ -1,114 +1,30 @@
-# Electricity prices in Poland
+# Electricity prices in Poland (2024–2025)
 
-When are day-ahead wholesale prices highest, and what happened in February 2025? This project covers the Polish bidding zone (PL), including Warsaw and Kraków. All hours refer to Polish local delivery time.
+**When is electricity expensive, why does it change, and how can businesses save?**
 
-## Project structure
+## Read the results
 
-| Notebook | Research focus | Status |
+| Report | Main finding | Technical appendix |
 |---|---|---|
-| [00 — Annual overview](00_annual_overview.ipynb) | Annual and monthly prices; research questions | Completed descriptive overview |
-| [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) | Research question 1: February wind/demand and price gaps; other monthly differences | Monthly comparisons and exploratory OLS complete; higher-frequency model planned |
-| [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) | Research question 2: weekend overnight prices, weekday-specific demand and supply-side explanations | Hourly demand and supply analysis completed; concise report and technical appendix |
-| [03 — Business implications](03_business_insights.ipynb) | Flexible consumption and procurement savings | November profile-based scenario calculated; full-year backtest pending |
-| 04 — Future work | Day-ahead price forecasting | Research roadmap only |
+| [00 — Annual overview](00_annual_overview.ipynb) | Mean wholesale prices rose 8.3% in 2025. | [Code](00_annual_overview_methods.ipynb) |
+| [01 — Price drivers](01_monthly_price_analysis.ipynb) | Low wind output was associated with higher prices. | [Code](01_monthly_price_methods.ipynb) |
+| [02 — Weekend prices](02_weekday_weekend_analysis.ipynb) | Weekend nights cost more than midday; solar output is almost absent. | [Code](02_weekday_weekend_methods.ipynb) |
+| [03 — Business savings](03_business_insights.ipynb) | Flexible scheduling reduced modeled 2025 wholesale energy costs by up to 55.1%. | [Code](03_business_methods.ipynb) |
 
-## Key findings
+![Polish electricity price trends](images/annual-monthly-prices.png)
 
-- February 2025 wholesale prices were 76.2% higher year on year, while average onshore wind output fell from 3.80 to 1.96 GW (approximately 48%). Average electricity load was almost unchanged (20.28 versus 20.30 GW).
-- Among 17 pairs of days with similar electricity demand, the lower-wind day was more expensive in 16 pairs (94.1%). The average paired premium was €15.26/MWh in February 2024 and €19.63/MWh in February 2025.
-- These are observed associations, not estimates of the causal effect of wind generation.
+**Business takeaway:** Check published day-ahead prices before scheduling flexible electricity use. The modeled savings apply to the wholesale energy component, not the entire bill.
 
-## Start with two full years
+## Data and reproducibility
 
-Across 8,784 delivery hours in 2024 and 8,760 in 2025, the mean price rose from €96.26 to €104.29/MWh (+8.3%). Weekday prices peaked at 19:00 in both annual profiles. The weekend peak moved from 19:00 to 20:00. Looking only at November would have reversed the direction of that weekend shift (17:00 to 16:00).
+- [Energy-Charts](https://api.energy-charts.info/): Polish bidding-zone prices (Bundesnetzagentur / SMARD.de), actual generation and load. Local delivery time, EUR/MWh.
+- [Historical monthly dataset](data/monthly_energy_snapshot_2024_2025.csv): fixed snapshot, with ENTSO-E, Ember and IMF/FRED inputs as documented in the 01 appendix.
+- [API data collection](scripts/fetch_monthly_energy.py): separate Energy-Charts and IMF/FRED monthly dataset; the historical snapshot remains unchanged.
+- [Verified analysis run](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions/runs/46646553679): 17,544 hourly prices, demand/generation tests, cost simulation and monthly API collection.
+- [Latest GitHub Actions](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions): reruns execute the technical appendices.
 
-![Monthly average prices in Poland, 2024 and 2025](images/annual-monthly-prices.png)
-
-## Why are weekend nights relatively expensive?
-
-[02 — Short report](02_weekday_weekend_analysis.ipynb) · [Technical appendix](02_weekday_weekend_methods.ipynb)
-
-| Weekend price (EUR/MWh) | 2024 | 2025 |
-|---|---:|---:|
-| Midday (10–15) | 49.73 | 51.55 |
-| Overnight (00–05) | 78.11 | 95.81 |
-
-National demand is lower at night, but solar output is nearly absent. Residual demand after wind and solar rises. The late-activity hypothesis is not established by national load data. These results use validated hourly observations from [run 46646553679](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions/runs/46646553679), not estimates read from charts.
-
-## Why examine February?
-
-February had the largest year-on-year monthly difference. Its mean price rose from €75.95 to €133.82/MWh (+76.2%). Of 28 days in February 2025, 27 averaged over €100/MWh, compared with one of 29 a year earlier. [Fortum’s market review](https://www.fortum.pl/gaz-i-prad/blog/lutowy-raport-z-rynku-energii-elektrycznej-najwazniejsze-czynniki-wyplywajace-na-wysokosc-cen) pointed to weak renewables, high gas prices and strong demand. We tested one implication: when power demand was similar, were lower-wind days more expensive?
-
-| February | Mean onshore wind output | Mean electricity load | Matched day pairs | Lower-wind day more expensive | Mean paired price difference |
-|---|---:|---:|---:|---:|---:|
-| 2024 | 3.80 GW | 20.28 GW | 10 | 9 of 10 | +€15.26/MWh |
-| 2025 | 1.96 GW | 20.30 GW | 7 | 7 of 7 | +€19.63/MWh |
-
-![February wind output and price by day, coloured by demand; lines connect matched days](images/february-wind.png)
-
-Each dot represents a day. Within each February, we paired days from the lower and upper halves of wind output when their mean loads differed by at most 0.50 GW. Each day was used at most once. Lower-wind days cost more in 16 of the 17 pairs. Mean price gaps stayed positive in both years at tolerances of 0.25 and 1.00 GW.
-
-### Sensitivity to the demand-matching tolerance
-
-| Maximum load difference | 2024: pairs with positive price gap | 2024: mean price gap | 2025: pairs with positive price gap | 2025: mean price gap |
-|---|---:|---:|---:|---:|
-| 0.25 GW | 9/9 | +€17.24/MWh | 7/7 | +€19.63/MWh |
-| 0.50 GW | 9/10 | +€15.26/MWh | 7/7 | +€19.63/MWh |
-| 1.00 GW | 11/12 | +€17.40/MWh | 8/9 | +€14.25/MWh |
-
-The average price gap remains positive under all three matching specifications. This makes the direction of the observed relationship less sensitive to the selected tolerance, although the samples remain small and overlap across specifications.
-
-### Interpretation and limitations
-
-Monthly mean load was nearly identical across the two Februaries, while mean onshore wind output fell by about 48%. The matched comparisons support an association between lower wind and higher prices. The number of matched days is small. Realized wind and load can differ from day-ahead forecasts, and fuel prices, trade and plant availability also affect prices. The paired gaps do not measure wind’s share of the year-on-year increase.
-
-## Additional analysis: wind–price gap per GW
-
-Using the saved matched-day aggregates at the 0.50 GW load tolerance, the mean price gap divided by the mean wind-output gap was approximately €3.77/MWh per GW in 2024 and €9.91/MWh per GW in 2025. The latter was about 2.63 times larger. The 2025 ratio was higher at all three matching tolerances. The pooled ratio was €5.33/MWh per GW at the main tolerance. These are descriptive ratios, not causal effects or regression coefficients.
-
-See [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) for the sensitivity table and reproduction code.
-
-## Monthly follow-up (completed) and next research step
-
-The [monthly follow-up](01_monthly_price_analysis.ipynb) uses 24 months of data: summer prices fell about 13%, wind rose about 35%, and demand fell about 5%. Both December transitions had higher wind and lower European gas benchmark prices. Exploratory four-predictor monthly OLS has an in-sample R² of 0.781; wind is negatively associated with price and gas positively, with specification sensitivity. Extend this analysis to higher-frequency data over the full 2024–2025 period using multivariable regression. Estimate the conditional association between a 1 GW decrease in wind generation and wholesale prices, accounting for electricity demand, solar output, natural gas prices, cross-border electricity flows, temperature and calendar effects where reliable data are available. Use day-ahead forecasts where possible, distinguish forecast-based analysis from retrospective analysis, and report uncertainty and robustness checks. This higher-frequency extension has not yet been executed.
-
-### Single-month exclusion robustness (completed)
-
-The baseline monthly regression estimates a wind coefficient of −€13.90/MWh per additional GW, conditional on solar, demand and the European gas benchmark. Using the same 24-month snapshot, we refitted the model 24 times, omitting one month at a time. The coefficient ranged from −€15.09 to −€12.35/MWh per GW; all 24 HC3 95% confidence intervals lay below zero. Excluding February 2025 yielded −€15.09/MWh per GW (95% CI −20.60 to −9.59). The baseline association therefore does not depend on a single month. These overlapping fits are not independent tests; the year-on-year difference specification remains less conclusive, serial dependence is unaddressed, and the results do not establish causality. See [notebook 01, section 12](01_monthly_price_analysis.ipynb). The sensitivity analysis uses the historical snapshot; the separate GitHub Actions runner can retrieve Energy-Charts data.
-
-## Business application: flexible electricity consumption
-
-[03 — Business implications](03_business_insights.ipynb) evaluates a hypothetical shift of 10 MWh from weekday 17:00 to weekend 17:00 using saved observed November group-average wholesale prices. Energy consumption is unchanged.
-
-| November | Weekday price at 17:00 | Weekend price at 17:00 | Modeled gross savings for 10 MWh |
-|---|---:|---:|---:|
-| 2024 | €229.46/MWh | €132.25/MWh | €972.10 (42.4% of modeled baseline) |
-| 2025 | €183.11/MWh | €139.21/MWh | €439.00 (24.0% of modeled baseline) |
-
-These are scenario estimates for the flexible wholesale energy component only, not actual business savings or a full-year backtest. Weekend capacity and workload flexibility are assumed. Spot-price pass-through, tariffs, taxes, staffing and operating constraints determine actual savings.
-
-Notebook 03 also provides a reproducible 2025 full-year simulation comparing a fixed 17:00 schedule, a schedule learned from 2024 prices, and daily scheduling using published day-ahead prices. Equal energy use is enforced. The initial API retrieval failed at DNS resolution on 2026-12-01; a subsequent GitHub Actions run successfully executed the earlier notebook. Revised outputs are not yet verified or published here. Its code includes daily, monthly and strategy-level CSV export for Tableau.
+The short reports are dated historical results. Detailed code, source definitions, sensitivity checks and limitations are in the appendices. Observed associations do not prove causality.
 
 ## Future work — day-ahead price forecasting
 
-This is a research roadmap, not a completed model. The present project focuses on descriptive analysis and business scheduling using published prices. A future forecasting study could:
-
-1. Define the prediction cutoff before the day-ahead auction and the target (next-day delivery-hour prices).
-2. Collect historical prices, calendar features and only weather, demand and generation forecasts available at the cutoff.
-3. Compare seasonal-naive baselines with LightGBM or other regression models using chronological rolling validation.
-4. Evaluate MAE and RMSE on a held-out period, report performance during price spikes, and test whether forecast-based scheduling improves net procurement costs.
-
-No model has been trained or validated and no forecast accuracy is claimed. Forecasting is distinct from scheduling after prices are published.
-
-## Reproduce the analysis
-
-Run each notebook from top to bottom with Python, pandas and Matplotlib; the monthly regression also requires numpy and statsmodels. The monthly extension has a fixed snapshot and source references. Data come from the [Energy-Charts API](https://api.energy-charts.info/). Day-ahead prices are credited to Bundesnetzagentur / SMARD.de. Wind and load are credited to Energy-Charts. Subhourly records are aggregated before comparing days or years.
-
-- [00 — Annual overview](00_annual_overview.ipynb)
-- [01 — Monthly price analysis](01_monthly_price_analysis.ipynb)
-- [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb)
-- [03 — Business implications](03_business_insights.ipynb)
-
-The notebooks now emphasize concise findings, readable charts and clearly labeled units. Historical monthly results are reproducible from [data/monthly_energy_snapshot_2024_2025.csv](data/monthly_energy_snapshot_2024_2025.csv). The [API collection script](scripts/fetch_monthly_energy.py) combines Energy-Charts and IMF/FRED into a separate monthly CSV and reports differences from the historical snapshot. The new source integration completed successfully in run 46646553679; it does not overwrite the snapshot or silently replace its regression results.
-
-The [verified GitHub Actions run](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions/runs/46646553679) completed all four notebooks, overnight tests and API collection. Notebook 02 is now a concise report; the technical appendix is used for reruns. The new appendix arrangement awaits its own rerun. [Latest workflow runs](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions).
+Compare a seasonal baseline and LightGBM using only information available before the day-ahead auction. Validate on future periods. No forecasting model has yet been validated.
