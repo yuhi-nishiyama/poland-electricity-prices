@@ -89,8 +89,8 @@ def main():
     os.chdir(ROOT)
     out = ROOT / "generated"
     out.mkdir(exist_ok=True)
-    notebooks = ["00_annual_overview.ipynb", "03_business_insights.ipynb",
-                 "01_monthly_price_analysis.ipynb", "02_weekday_weekend_methods.ipynb"]
+    notebooks = ["00_annual_overview_methods.ipynb", "03_business_methods.ipynb",
+                 "01_monthly_price_methods.ipynb", "02_weekday_weekend_methods.ipynb"]
     report = {}
     for name in notebooks:
         nb = nbformat.read(ROOT / name, as_version=4)
