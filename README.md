@@ -2,6 +2,12 @@
 
 When are day-ahead wholesale prices highest, and what happened in February 2025? This project covers the Polish bidding zone (PL), including Warsaw and Kraków. All hours refer to Polish local delivery time.
 
+## Key findings
+
+- February 2025 wholesale prices were 76.2% higher year on year, while average onshore wind output fell from 3.80 to 1.96 GW (approximately 48%). Average electricity load was almost unchanged (20.28 versus 20.30 GW).
+- Among 17 pairs of days with similar electricity demand, the lower-wind day was more expensive in 16 pairs (94.1%). The average paired premium was €15.26/MWh in February 2024 and €19.63/MWh in February 2025.
+- These are observed associations, not estimates of the causal effect of wind generation.
+
 ## Start with two full years
 
 Across 8,784 delivery hours in 2024 and 8,760 in 2025, the mean price rose from €96.26 to €104.29/MWh (+8.3%). Weekday prices peaked at 19:00 in both annual profiles. The weekend peak moved from 19:00 to 20:00. Looking only at November would have reversed the direction of that weekend shift (17:00 to 16:00).
@@ -21,7 +27,25 @@ February had the largest year-on-year monthly difference. Its mean price rose fr
 
 Each dot represents a day. Within each February, we paired days from the lower and upper halves of wind output when their mean loads differed by at most 0.50 GW. Each day was used at most once. Lower-wind days cost more in 16 of the 17 pairs. Mean price gaps stayed positive in both years at tolerances of 0.25 and 1.00 GW.
 
+### Sensitivity to the demand-matching tolerance
+
+| Maximum load difference | 2024: pairs with positive price gap | 2024: mean price gap | 2025: pairs with positive price gap | 2025: mean price gap |
+|---|---:|---:|---:|---:|
+| 0.25 GW | 9/9 | +€17.24/MWh | 7/7 | +€19.63/MWh |
+| 0.50 GW | 9/10 | +€15.26/MWh | 7/7 | +€19.63/MWh |
+| 1.00 GW | 11/12 | +€17.40/MWh | 8/9 | +€14.25/MWh |
+
+The average price gap remains positive under all three matching specifications. This makes the direction of the observed relationship less sensitive to the selected tolerance, although the samples remain small and overlap across specifications.
+
+### Interpretation and limitations
+
 Monthly mean load was nearly identical across the two Februaries, while mean onshore wind output fell by about 48%. The matched comparisons support an association between lower wind and higher prices. The number of matched days is small. Realized wind and load can differ from day-ahead forecasts, and fuel prices, trade and plant availability also affect prices. The paired gaps do not measure wind’s share of the year-on-year increase.
+
+## Next research step (planned)
+
+Extend the analysis to the full 2024–2025 period using multivariable regression. Estimate the conditional association between a 1 GW decrease in wind generation and wholesale prices, accounting for electricity demand, solar output, natural gas prices, cross-border electricity flows, temperature and calendar effects where reliable data are available. Use day-ahead forecasts where possible, distinguish forecast-based analysis from retrospective analysis, and report uncertainty and robustness checks. This extension has not yet been executed.
+
+For businesses with flexible electricity consumption, a subsequent application is to quantify potential procurement savings from shifting eligible workloads to lower-priced hours. Actual savings depend on tariff structure, procurement contracts and operational constraints.
 
 ## Reproduce the analysis
 
