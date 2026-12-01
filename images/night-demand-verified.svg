@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380"><rect width="960" height="380" fill="#fff"/><g font-family="Arial, sans-serif" fill="#172b3a"><text x="480" y="28" text-anchor="middle" font-size="21" font-weight="bold">Electricity demand from evening to morning</text><text x="22" y="58" font-size="12">GW</text>
+<line x1="220" y1="53" x2="246" y2="53" stroke="#64748b" stroke-width="3"/><text x="253" y="57" font-size="13">Sunday–Thursday</text>
+<line x1="410" y1="53" x2="436" y2="53" stroke="#087d89" stroke-width="3"/><text x="443" y="57" font-size="13">Friday</text>
+<line x1="600" y1="53" x2="626" y2="53" stroke="#b45309" stroke-width="3"/><text x="633" y="57" font-size="13">Saturday</text>
+<text x="253" y="83" text-anchor="middle" font-weight="bold" font-size="16">2024</text>
+<line x1="58" x2="448" y1="313" y2="313" stroke="#e2e8f0"/><text x="49" y="317" text-anchor="end" font-size="11">12</text>
+<line x1="58" x2="448" y1="265.6666666666667" y2="265.6666666666667" stroke="#e2e8f0"/><text x="49" y="269.6666666666667" text-anchor="end" font-size="11">14</text>
+<line x1="58" x2="448" y1="218.33333333333334" y2="218.33333333333334" stroke="#e2e8f0"/><text x="49" y="222.33333333333334" text-anchor="end" font-size="11">16</text>
+<line x1="58" x2="448" y1="171" y2="171" stroke="#e2e8f0"/><text x="49" y="175" text-anchor="end" font-size="11">18</text>
+<line x1="58" x2="448" y1="123.66666666666669" y2="123.66666666666669" stroke="#e2e8f0"/><text x="49" y="127.66666666666669" text-anchor="end" font-size="11">20</text>
+<text x="58" y="330" font-size="11" text-anchor="middle">21</text>
+<text x="106.75" y="330" font-size="11" text-anchor="middle">22</text>
+<text x="155.5" y="330" font-size="11" text-anchor="middle">23</text>
+<text x="204.25" y="330" font-size="11" text-anchor="middle">00</text>
+<text x="253" y="330" font-size="11" text-anchor="middle">01</text>
+<text x="301.75" y="330" font-size="11" text-anchor="middle">02</text>
+<text x="350.5" y="330" font-size="11" text-anchor="middle">03</text>
+<text x="399.25" y="330" font-size="11" text-anchor="middle">04</text>
+<text x="448" y="330" font-size="11" text-anchor="middle">05</text>
+<line x1="58" x2="448" y1="313" y2="313" stroke="#64748b"/>
+<polyline points="58.00,120.26 106.75,155.10 155.50,185.89 204.25,211.12 253.00,225.31 301.75,233.67 350.50,233.46 399.25,228.08 448.00,211.09" stroke="#64748b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="58.00,114.79 106.75,149.96 155.50,179.43 204.25,205.15 253.00,221.65 301.75,232.89 350.50,235.47 399.25,236.46 448.00,234.83" stroke="#087d89" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="58.00,170.88 106.75,194.67 155.50,221.69 204.25,245.79 253.00,261.57 301.75,271.32 350.50,275.84 399.25,277.33 448.00,276.88" stroke="#b45309" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="708" y="83" text-anchor="middle" font-weight="bold" font-size="16">2025</text>
+<line x1="513" x2="903" y1="313" y2="313" stroke="#e2e8f0"/><text x="504" y="317" text-anchor="end" font-size="11">12</text>
+<line x1="513" x2="903" y1="265.6666666666667" y2="265.6666666666667" stroke="#e2e8f0"/><text x="504" y="269.6666666666667" text-anchor="end" font-size="11">14</text>
+<line x1="513" x2="903" y1="218.33333333333334" y2="218.33333333333334" stroke="#e2e8f0"/><text x="504" y="222.33333333333334" text-anchor="end" font-size="11">16</text>
+<line x1="513" x2="903" y1="171" y2="171" stroke="#e2e8f0"/><text x="504" y="175" text-anchor="end" font-size="11">18</text>
+<line x1="513" x2="903" y1="123.66666666666669" y2="123.66666666666669" stroke="#e2e8f0"/><text x="504" y="127.66666666666669" text-anchor="end" font-size="11">20</text>
+<text x="513" y="330" font-size="11" text-anchor="middle">21</text>
+<text x="561.75" y="330" font-size="11" text-anchor="middle">22</text>
+<text x="610.5" y="330" font-size="11" text-anchor="middle">23</text>
+<text x="659.25" y="330" font-size="11" text-anchor="middle">00</text>
+<text x="708" y="330" font-size="11" text-anchor="middle">01</text>
+<text x="756.75" y="330" font-size="11" text-anchor="middle">02</text>
+<text x="805.5" y="330" font-size="11" text-anchor="middle">03</text>
+<text x="854.25" y="330" font-size="11" text-anchor="middle">04</text>
+<text x="903" y="330" font-size="11" text-anchor="middle">05</text>
+<line x1="513" x2="903" y1="313" y2="313" stroke="#64748b"/>
+<polyline points="513.00,141.56 561.75,172.73 610.50,203.23 659.25,224.84 708.00,237.05 756.75,242.92 805.50,242.07 854.25,234.36 903.00,212.18" stroke="#64748b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="513.00,135.57 561.75,166.24 610.50,196.73 659.25,219.97 708.00,235.09 756.75,243.82 805.50,245.98 854.25,245.76 903.00,243.87" stroke="#087d89" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="513.00,184.66 561.75,208.30 610.50,236.34 659.25,257.45 708.00,271.51 756.75,280.13 805.50,283.56 854.25,284.34 903.00,282.59" stroke="#b45309" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="352" text-anchor="middle" font-size="12">Local delivery hour (Poland)</text><text x="480" y="371" text-anchor="middle" fill="#64748b" font-size="11">Source: Energy-Charts | Month-standardized profiles; holidays excluded</text></g></svg>
