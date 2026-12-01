@@ -8,7 +8,7 @@ When are day-ahead wholesale prices highest, and what happened in February 2025?
 |---|---|---|
 | [00 — Annual overview](00_annual_overview.ipynb) | Annual and monthly prices; research questions | Completed descriptive overview |
 | [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) | Research question 1: February wind/demand and price gaps; other monthly differences | Monthly comparisons and exploratory OLS complete; higher-frequency model planned |
-| [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) | Research question 2: weekend overnight prices, weekday-specific demand and supply-side explanations | Annual profile approximation and seasonal analysis complete; overnight demand timing and supply tests pending |
+| [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) | Research question 2: weekend overnight prices, weekday-specific demand and supply-side explanations | Hourly demand and supply analysis completed; concise report and technical appendix |
 | [03 — Business implications](03_business_insights.ipynb) | Flexible consumption and procurement savings | November profile-based scenario calculated; full-year backtest pending |
 | 04 — Future work | Day-ahead price forecasting | Research roadmap only |
 
@@ -24,13 +24,16 @@ Across 8,784 delivery hours in 2024 and 8,760 in 2025, the mean price rose from 
 
 ![Monthly average prices in Poland, 2024 and 2025](images/annual-monthly-prices.png)
 
-## Weekday/weekend and seasonal follow-up
+## Why are weekend nights relatively expensive?
 
-[02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) now prioritizes both full calendar years. Saved annual group peaks and monthly peak-hour summaries show that 45 of 48 monthly year/day-type groups peak at or after 16:00. Approximate readings from the saved annual graph suggest a substantial weekday morning premium in both years. Within weekends, overnight (00–05) prices exceed midday (10–15) prices in both years: approximately €79 versus €50/MWh in 2024 and €96 versus €52/MWh in 2025. The weekday–weekend price gap narrows overnight; a small weekend premium appears around midnight in 2025, within graph-reading uncertainty. These are two distinct comparisons, and the causes remain unknown.
+[02 — Short report](02_weekday_weekend_analysis.ipynb) · [Technical appendix](02_weekday_weekend_methods.ipynb)
 
-**Research hypothesis:** Do Friday and Saturday nights show a slower decline in national electricity demand than Sunday–Thursday nights? Notebook 02 now includes weekday-by-hour heatmaps, evening-anchored 21:00–05:00 load trajectories (absolute load and change from 21:00), holiday exclusions, month-standardized comparisons, and week-clustered regressions. It also compares weekend overnight versus midday demand, generation and residual load. Household late-night activity is only a hypothesis; national demand data cannot identify sleep patterns or nightlife without household consumption and time-use evidence.
+| Weekend price (EUR/MWh) | 2024 | 2025 |
+|---|---:|---:|
+| Midday (10–15) | 49.73 | 51.55 |
+| Overnight (00–05) | 78.11 | 95.81 |
 
-The new tests have not yet been executed on real data. GitHub Actions has accessed the price API and executed notebook 00, but an HTTP 429 interrupted the first run; a rate-limited rerun was initiated. November remains supplementary.
+National demand is lower at night, but solar output is nearly absent. Residual demand after wind and solar rises. The late-activity hypothesis is not established by national load data. These results use validated hourly observations from [run 46646553679](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions/runs/46646553679), not estimates read from charts.
 
 ## Why examine February?
 
@@ -106,6 +109,6 @@ Run each notebook from top to bottom with Python, pandas and Matplotlib; the mon
 - [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb)
 - [03 — Business implications](03_business_insights.ipynb)
 
-The notebooks now emphasize concise findings, readable charts and clearly labeled units. Historical monthly results are reproducible from [data/monthly_energy_snapshot_2024_2025.csv](data/monthly_energy_snapshot_2024_2025.csv). The [API collection script](scripts/fetch_monthly_energy.py) combines Energy-Charts and IMF/FRED into a separate monthly CSV and reports differences from the historical snapshot. The new source integration is not yet verified; it does not overwrite the snapshot or silently replace its regression results.
+The notebooks now emphasize concise findings, readable charts and clearly labeled units. Historical monthly results are reproducible from [data/monthly_energy_snapshot_2024_2025.csv](data/monthly_energy_snapshot_2024_2025.csv). The [API collection script](scripts/fetch_monthly_energy.py) combines Energy-Charts and IMF/FRED into a separate monthly CSV and reports differences from the historical snapshot. The new source integration completed successfully in run 46646553679; it does not overwrite the snapshot or silently replace its regression results.
 
-The [rate-limited GitHub Actions run](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions/runs/46636930272) completed all four notebooks using the earlier code. New overnight tests and revised presentation are being validated separately. [Latest workflow runs](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions).
+The [verified GitHub Actions run](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions/runs/46646553679) completed all four notebooks, overnight tests and API collection. Notebook 02 is now a concise report; the technical appendix is used for reruns. The new appendix arrangement awaits its own rerun. [Latest workflow runs](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions).
