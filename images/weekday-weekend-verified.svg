@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380"><rect width="960" height="380" fill="#fff"/><g font-family="Arial, sans-serif" fill="#172b3a"><text x="480" y="28" text-anchor="middle" font-size="21" font-weight="bold">Electricity prices by time of day</text><text x="22" y="58" font-size="12">EUR/MWh</text>
+<line x1="220" y1="53" x2="246" y2="53" stroke="#64748b" stroke-width="3"/><text x="253" y="57" font-size="13">Weekday</text>
+<line x1="410" y1="53" x2="436" y2="53" stroke="#087d89" stroke-width="3"/><text x="443" y="57" font-size="13">Weekend</text>
+<text x="253" y="83" text-anchor="middle" font-weight="bold" font-size="16">2024</text>
+<line x1="58" x2="448" y1="313" y2="313" stroke="#e2e8f0"/><text x="49" y="317" text-anchor="end" font-size="11">30</text>
+<line x1="58" x2="448" y1="270.4" y2="270.4" stroke="#e2e8f0"/><text x="49" y="274.4" text-anchor="end" font-size="11">60</text>
+<line x1="58" x2="448" y1="227.8" y2="227.8" stroke="#e2e8f0"/><text x="49" y="231.8" text-anchor="end" font-size="11">90</text>
+<line x1="58" x2="448" y1="185.2" y2="185.2" stroke="#e2e8f0"/><text x="49" y="189.2" text-anchor="end" font-size="11">120</text>
+<line x1="58" x2="448" y1="142.6" y2="142.6" stroke="#e2e8f0"/><text x="49" y="146.6" text-anchor="end" font-size="11">150</text>
+<line x1="58" x2="448" y1="100" y2="100" stroke="#e2e8f0"/><text x="49" y="104" text-anchor="end" font-size="11">180</text>
+<text x="58" y="330" font-size="11" text-anchor="middle">00</text>
+<text x="142.7826086956522" y="330" font-size="11" text-anchor="middle">05</text>
+<text x="227.56521739130434" y="330" font-size="11" text-anchor="middle">10</text>
+<text x="312.3478260869565" y="330" font-size="11" text-anchor="middle">15</text>
+<text x="397.1304347826087" y="330" font-size="11" text-anchor="middle">20</text>
+<text x="448" y="330" font-size="11" text-anchor="middle">23</text>
+<line x1="58" x2="448" y1="313" y2="313" stroke="#64748b"/>
+<polyline points="58.00,232.05 74.96,239.93 91.91,242.95 108.87,243.08 125.83,241.35 142.78,231.72 159.74,194.66 176.70,177.40 193.65,187.27 210.61,211.33 227.57,232.10 244.52,239.76 261.48,243.93 278.43,241.05 295.39,234.08 312.35,218.93 329.30,195.54 346.26,172.76 363.22,149.87 380.17,122.12 397.13,135.56 414.09,178.58 431.04,207.07 448.00,227.57" stroke="#64748b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="58.00,235.44 74.96,242.94 91.91,246.09 108.87,247.95 125.83,247.85 142.78,247.84 159.74,245.79 176.70,243.18 193.65,246.76 210.61,264.15 227.57,281.36 244.52,289.21 261.48,291.46 278.43,291.59 295.39,285.68 312.35,270.61 329.30,242.48 346.26,219.66 363.22,200.62 380.17,189.74 397.13,192.37 414.09,206.16 431.04,222.80 448.00,240.15" stroke="#087d89" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="708" y="83" text-anchor="middle" font-weight="bold" font-size="16">2025</text>
+<line x1="513" x2="903" y1="313" y2="313" stroke="#e2e8f0"/><text x="504" y="317" text-anchor="end" font-size="11">30</text>
+<line x1="513" x2="903" y1="270.4" y2="270.4" stroke="#e2e8f0"/><text x="504" y="274.4" text-anchor="end" font-size="11">60</text>
+<line x1="513" x2="903" y1="227.8" y2="227.8" stroke="#e2e8f0"/><text x="504" y="231.8" text-anchor="end" font-size="11">90</text>
+<line x1="513" x2="903" y1="185.2" y2="185.2" stroke="#e2e8f0"/><text x="504" y="189.2" text-anchor="end" font-size="11">120</text>
+<line x1="513" x2="903" y1="142.6" y2="142.6" stroke="#e2e8f0"/><text x="504" y="146.6" text-anchor="end" font-size="11">150</text>
+<line x1="513" x2="903" y1="100" y2="100" stroke="#e2e8f0"/><text x="504" y="104" text-anchor="end" font-size="11">180</text>
+<text x="513" y="330" font-size="11" text-anchor="middle">00</text>
+<text x="597.7826086956521" y="330" font-size="11" text-anchor="middle">05</text>
+<text x="682.5652173913044" y="330" font-size="11" text-anchor="middle">10</text>
+<text x="767.3478260869565" y="330" font-size="11" text-anchor="middle">15</text>
+<text x="852.1304347826087" y="330" font-size="11" text-anchor="middle">20</text>
+<text x="903" y="330" font-size="11" text-anchor="middle">23</text>
+<line x1="513" x2="903" y1="313" y2="313" stroke="#64748b"/>
+<polyline points="513.00,215.83 529.96,222.01 546.91,225.93 563.87,226.42 580.83,223.70 597.78,214.14 614.74,180.54 631.70,156.46 648.65,169.08 665.61,202.15 682.57,235.00 699.52,249.98 716.48,256.00 733.43,252.31 750.39,240.81 767.35,218.14 784.30,189.81 801.26,165.80 818.22,142.06 835.17,109.02 852.13,114.53 869.09,169.91 886.04,193.79 903.00,210.33" stroke="#64748b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="513.00,210.82 529.96,217.92 546.91,222.01 563.87,222.79 580.83,222.46 597.78,221.35 614.74,220.53 631.70,221.10 648.65,234.08 665.61,257.69 682.57,274.11 699.52,286.72 716.48,294.63 733.43,296.40 750.39,283.59 767.35,258.97 784.30,227.94 801.26,196.26 818.22,174.04 835.17,169.96 852.13,166.60 869.09,182.97 886.04,197.44 903.00,212.59" stroke="#087d89" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="352" text-anchor="middle" font-size="12">Local delivery hour (Poland)</text><text x="480" y="371" text-anchor="middle" fill="#64748b" font-size="11">Source: Energy-Charts | Verified hourly data, 2024–2025</text></g></svg>
