@@ -7,7 +7,7 @@ When are day-ahead wholesale prices highest, and what happened in February 2025?
 | Notebook | Research focus | Status |
 |---|---|---|
 | [00 — Annual overview](00_annual_overview.ipynb) | Annual and monthly prices; research questions | Completed descriptive overview |
-| [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) | Research question 1: February wind/demand and price gaps; other monthly differences | February complete; other analyses planned |
+| [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) | Research question 1: February wind/demand and price gaps; other monthly differences | Monthly comparisons and exploratory OLS complete; higher-frequency model planned |
 | [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) | Research question 2: hourly price patterns and overnight differences | Price comparison complete; demand/supply tests planned |
 | [03 — Business implications](03_business_insights.ipynb) | Flexible consumption and procurement savings | Planned |
 
@@ -56,15 +56,15 @@ Using the saved matched-day aggregates at the 0.50 GW load tolerance, the mean p
 
 See [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) for the sensitivity table and reproduction code.
 
-## Next research step (planned)
+## Monthly follow-up (completed) and next research step
 
-Extend the analysis to the full 2024–2025 period using multivariable regression. Estimate the conditional association between a 1 GW decrease in wind generation and wholesale prices, accounting for electricity demand, solar output, natural gas prices, cross-border electricity flows, temperature and calendar effects where reliable data are available. Use day-ahead forecasts where possible, distinguish forecast-based analysis from retrospective analysis, and report uncertainty and robustness checks. This extension has not yet been executed.
+The [monthly follow-up](01_monthly_price_analysis.ipynb) uses 24 months of data: summer prices fell about 13%, wind rose about 35%, and demand fell about 5%. Both December transitions had higher wind and lower European gas benchmark prices. Exploratory four-predictor monthly OLS has an in-sample R² of 0.781; wind is negatively associated with price and gas positively, with specification sensitivity. Extend this analysis to higher-frequency data over the full 2024–2025 period using multivariable regression. Estimate the conditional association between a 1 GW decrease in wind generation and wholesale prices, accounting for electricity demand, solar output, natural gas prices, cross-border electricity flows, temperature and calendar effects where reliable data are available. Use day-ahead forecasts where possible, distinguish forecast-based analysis from retrospective analysis, and report uncertainty and robustness checks. This higher-frequency extension has not yet been executed.
 
 For businesses with flexible electricity consumption, a subsequent application is to quantify potential procurement savings from shifting eligible workloads to lower-priced hours. Actual savings depend on tariff structure, procurement contracts and operational constraints.
 
 ## Reproduce the analysis
 
-Run each notebook from top to bottom with Python, pandas and Matplotlib. Data come from the [Energy-Charts API](https://api.energy-charts.info/). Day-ahead prices are credited to Bundesnetzagentur / SMARD.de. Wind and load are credited to Energy-Charts. Subhourly records are aggregated before comparing days or years.
+Run each notebook from top to bottom with Python, pandas and Matplotlib; the monthly regression also requires numpy and statsmodels. The monthly extension has a fixed snapshot and source references. Data come from the [Energy-Charts API](https://api.energy-charts.info/). Day-ahead prices are credited to Bundesnetzagentur / SMARD.de. Wind and load are credited to Energy-Charts. Subhourly records are aggregated before comparing days or years.
 
 - [00 — Annual overview](00_annual_overview.ipynb)
 - [01 — Monthly price analysis](01_monthly_price_analysis.ipynb)
