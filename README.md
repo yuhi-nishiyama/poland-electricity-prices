@@ -41,6 +41,12 @@ The average price gap remains positive under all three matching specifications. 
 
 Monthly mean load was nearly identical across the two Februaries, while mean onshore wind output fell by about 48%. The matched comparisons support an association between lower wind and higher prices. The number of matched days is small. Realized wind and load can differ from day-ahead forecasts, and fuel prices, trade and plant availability also affect prices. The paired gaps do not measure wind’s share of the year-on-year increase.
 
+## Additional analysis: wind–price gap per GW
+
+Using the saved matched-day aggregates at the 0.50 GW load tolerance, the mean price gap divided by the mean wind-output gap was approximately €3.77/MWh per GW in 2024 and €9.91/MWh per GW in 2025. The latter was about 2.63 times larger. The 2025 ratio was higher at all three matching tolerances. The pooled ratio was €5.33/MWh per GW at the main tolerance. These are descriptive ratios, not causal effects or regression coefficients.
+
+See the [new analysis, sensitivity table and reproduction code](04_wind_price_gap_per_gw.md).
+
 ## Next research step (planned)
 
 Extend the analysis to the full 2024–2025 period using multivariable regression. Estimate the conditional association between a 1 GW decrease in wind generation and wholesale prices, accounting for electricity demand, solar output, natural gas prices, cross-border electricity flows, temperature and calendar effects where reliable data are available. Use day-ahead forecasts where possible, distinguish forecast-based analysis from retrospective analysis, and report uncertainty and robustness checks. This extension has not yet been executed.
