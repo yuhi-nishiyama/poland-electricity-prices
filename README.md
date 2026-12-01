@@ -2,6 +2,15 @@
 
 When are day-ahead wholesale prices highest, and what happened in February 2025? This project covers the Polish bidding zone (PL), including Warsaw and Kraków. All hours refer to Polish local delivery time.
 
+## Project structure
+
+| Notebook | Research focus | Status |
+|---|---|---|
+| [00 — Annual overview](00_annual_overview.ipynb) | Annual and monthly prices; research questions | Completed descriptive overview |
+| [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) | Research question 1: February wind/demand and price gaps; other monthly differences | February complete; other analyses planned |
+| [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) | Research question 2: hourly price patterns and overnight differences | Price comparison complete; demand/supply tests planned |
+| [03 — Business implications](03_business_insights.ipynb) | Flexible consumption and procurement savings | Planned |
+
 ## Key findings
 
 - February 2025 wholesale prices were 76.2% higher year on year, while average onshore wind output fell from 3.80 to 1.96 GW (approximately 48%). Average electricity load was almost unchanged (20.28 versus 20.30 GW).
@@ -12,7 +21,7 @@ When are day-ahead wholesale prices highest, and what happened in February 2025?
 
 Across 8,784 delivery hours in 2024 and 8,760 in 2025, the mean price rose from €96.26 to €104.29/MWh (+8.3%). Weekday prices peaked at 19:00 in both annual profiles. The weekend peak moved from 19:00 to 20:00. Looking only at November would have reversed the direction of that weekend shift (17:00 to 16:00).
 
-![Monthly average prices in Poland, 2024 and 2025](annual-monthly-prices.png)
+![Monthly average prices in Poland, 2024 and 2025](images/annual-monthly-prices.png)
 
 ## Why examine February?
 
@@ -23,7 +32,7 @@ February had the largest year-on-year monthly difference. Its mean price rose fr
 | 2024 | 3.80 GW | 20.28 GW | 10 | 9 of 10 | +€15.26/MWh |
 | 2025 | 1.96 GW | 20.30 GW | 7 | 7 of 7 | +€19.63/MWh |
 
-![February wind output and price by day, coloured by demand; lines connect matched days](february-wind.png)
+![February wind output and price by day, coloured by demand; lines connect matched days](images/february-wind.png)
 
 Each dot represents a day. Within each February, we paired days from the lower and upper halves of wind output when their mean loads differed by at most 0.50 GW. Each day was used at most once. Lower-wind days cost more in 16 of the 17 pairs. Mean price gaps stayed positive in both years at tolerances of 0.25 and 1.00 GW.
 
@@ -45,7 +54,7 @@ Monthly mean load was nearly identical across the two Februaries, while mean ons
 
 Using the saved matched-day aggregates at the 0.50 GW load tolerance, the mean price gap divided by the mean wind-output gap was approximately €3.77/MWh per GW in 2024 and €9.91/MWh per GW in 2025. The latter was about 2.63 times larger. The 2025 ratio was higher at all three matching tolerances. The pooled ratio was €5.33/MWh per GW at the main tolerance. These are descriptive ratios, not causal effects or regression coefficients.
 
-See the [new analysis, sensitivity table and reproduction code](04_wind_price_gap_per_gw.md).
+See [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) for the sensitivity table and reproduction code.
 
 ## Next research step (planned)
 
@@ -57,7 +66,9 @@ For businesses with flexible electricity consumption, a subsequent application i
 
 Run each notebook from top to bottom with Python, pandas and Matplotlib. Data come from the [Energy-Charts API](https://api.energy-charts.info/). Day-ahead prices are credited to Bundesnetzagentur / SMARD.de. Wind and load are credited to Energy-Charts. Subhourly records are aggregated before comparing days or years.
 
-- [Annual overview and market context](00_annual_overview.ipynb)
-- [February wind and demand comparison](03_february_wind.ipynb)
-- [November 2024 hourly profile](01_hourly_prices.ipynb)
-- [November year-on-year comparison](02_november_comparison.ipynb)
+- [00 — Annual overview](00_annual_overview.ipynb)
+- [01 — Monthly price analysis](01_monthly_price_analysis.ipynb)
+- [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb)
+- [03 — Business implications (planned)](03_business_insights.ipynb)
+
+Existing saved outputs were preserved during the reorganization; the source API was not rerun.
