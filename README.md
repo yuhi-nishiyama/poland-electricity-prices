@@ -71,7 +71,7 @@ The [monthly follow-up](01_monthly_price_analysis.ipynb) uses 24 months of data:
 
 ### Single-month exclusion robustness (completed)
 
-The baseline monthly regression estimates a wind coefficient of −€13.90/MWh per additional GW, conditional on solar, demand and the European gas benchmark. Using the same 24-month snapshot, we refitted the model 24 times, omitting one month at a time. The coefficient ranged from −€15.09 to −€12.35/MWh per GW; all 24 HC3 95% confidence intervals lay below zero. Excluding February 2025 yielded −€15.09/MWh per GW (95% CI −20.60 to −9.59). The baseline association therefore does not depend on a single month. These overlapping fits are not independent tests; the year-on-year difference specification remains less conclusive, serial dependence is unaddressed, and the results do not establish causality. See [notebook 01, section 12](01_monthly_price_analysis.ipynb). The sensitivity analysis was executed using the existing snapshot; fresh Energy-Charts retrieval still fails at DNS resolution in the execution environment.
+The baseline monthly regression estimates a wind coefficient of −€13.90/MWh per additional GW, conditional on solar, demand and the European gas benchmark. Using the same 24-month snapshot, we refitted the model 24 times, omitting one month at a time. The coefficient ranged from −€15.09 to −€12.35/MWh per GW; all 24 HC3 95% confidence intervals lay below zero. Excluding February 2025 yielded −€15.09/MWh per GW (95% CI −20.60 to −9.59). The baseline association therefore does not depend on a single month. These overlapping fits are not independent tests; the year-on-year difference specification remains less conclusive, serial dependence is unaddressed, and the results do not establish causality. See [notebook 01, section 12](01_monthly_price_analysis.ipynb). The sensitivity analysis uses the historical snapshot; the separate GitHub Actions runner can retrieve Energy-Charts data.
 
 ## Business application: flexible electricity consumption
 
@@ -84,7 +84,7 @@ The baseline monthly regression estimates a wind coefficient of −€13.90/MWh 
 
 These are scenario estimates for the flexible wholesale energy component only, not actual business savings or a full-year backtest. Weekend capacity and workload flexibility are assumed. Spot-price pass-through, tariffs, taxes, staffing and operating constraints determine actual savings.
 
-Notebook 03 also provides a reproducible 2025 full-year simulation comparing a fixed 17:00 schedule, a schedule learned from 2024 prices, and daily scheduling using published day-ahead prices. Equal energy use is enforced. The live API retrieval failed at DNS resolution on 2026-12-01; the annual simulation has not been executed on market data. Its code includes daily, monthly and strategy-level CSV export for Tableau.
+Notebook 03 also provides a reproducible 2025 full-year simulation comparing a fixed 17:00 schedule, a schedule learned from 2024 prices, and daily scheduling using published day-ahead prices. Equal energy use is enforced. The initial API retrieval failed at DNS resolution on 2026-12-01; a subsequent GitHub Actions run successfully executed the earlier notebook. Revised outputs are not yet verified or published here. Its code includes daily, monthly and strategy-level CSV export for Tableau.
 
 ## Future work — day-ahead price forecasting
 
@@ -106,4 +106,6 @@ Run each notebook from top to bottom with Python, pandas and Matplotlib; the mon
 - [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb)
 - [03 — Business implications](03_business_insights.ipynb)
 
-Existing saved outputs were preserved. A fresh source API request failed at DNS resolution on 2026-12-01; the original market data were not refreshed. The new business example uses previously saved observations.
+The notebooks now emphasize concise findings, readable charts and clearly labeled units. Historical monthly results are reproducible from [data/monthly_energy_snapshot_2024_2025.csv](data/monthly_energy_snapshot_2024_2025.csv). The [API collection script](scripts/fetch_monthly_energy.py) combines Energy-Charts and IMF/FRED into a separate monthly CSV and reports differences from the historical snapshot. The new source integration is not yet verified; it does not overwrite the snapshot or silently replace its regression results.
+
+The [rate-limited GitHub Actions run](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions/runs/46636930272) completed all four notebooks using the earlier code. New overnight tests and revised presentation are being validated separately. [Latest workflow runs](https://github.com/yuhi-nishiyama/poland-electricity-prices/actions).
