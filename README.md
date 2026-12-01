@@ -8,7 +8,7 @@ When are day-ahead wholesale prices highest, and what happened in February 2025?
 |---|---|---|
 | [00 — Annual overview](00_annual_overview.ipynb) | Annual and monthly prices; research questions | Completed descriptive overview |
 | [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) | Research question 1: February wind/demand and price gaps; other monthly differences | Monthly comparisons and exploratory OLS complete; higher-frequency model planned |
-| [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) | Research question 2: hourly price patterns and overnight differences | Seasonal and same-hour price-gap analysis complete; hourly demand/supply tests pending |
+| [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) | Research question 2: hourly price patterns and overnight differences | Annual profile approximation and seasonal analysis complete; raw hourly heatmap and demand/supply tests pending |
 | [03 — Business implications](03_business_insights.ipynb) | Flexible consumption and procurement savings | Planned |
 
 ## Key findings
@@ -25,7 +25,7 @@ Across 8,784 delivery hours in 2024 and 8,760 in 2025, the mean price rose from 
 
 ## Weekday/weekend and seasonal follow-up
 
-[02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) finds that 45 of 48 monthly year/day-type groups peak at or after 16:00. The median monthly peak hour is 20:00 in summer and 16:30 in winter. The November weekday–weekend price gap at the common 17:00 hour narrowed from €97.21/MWh in 2024 to €43.90/MWh in 2025. External aggregate data suggest lower weekend demand, but the overnight price reversal and its demand/supply drivers remain untested. The hourly API retrieval failed at DNS resolution; the prepared hourly analysis code has not been executed on real data.
+[02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) now prioritizes both full calendar years. Saved annual group peaks and monthly peak-hour summaries show that 45 of 48 monthly year/day-type groups peak at or after 16:00. Approximate readings from the saved annual graph suggest a substantial weekday morning premium in both years and only a small weekend premium around midnight in 2025. These readings are approximate rather than newly recovered raw observations. November is retained as supplementary analysis. External aggregate data indicate lower weekend demand. Fresh price and generation API calls failed at DNS resolution in the execution environment, so exact monthly/hourly heatmaps, matched demand/generation comparisons and hourly regression remain unexecuted; the reproducible code is provided in 02.
 
 ## Why examine February?
 
