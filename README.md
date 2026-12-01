@@ -9,7 +9,8 @@ When are day-ahead wholesale prices highest, and what happened in February 2025?
 | [00 — Annual overview](00_annual_overview.ipynb) | Annual and monthly prices; research questions | Completed descriptive overview |
 | [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) | Research question 1: February wind/demand and price gaps; other monthly differences | Monthly comparisons and exploratory OLS complete; higher-frequency model planned |
 | [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb) | Research question 2: hourly price patterns and overnight differences | Annual profile approximation and seasonal analysis complete; raw hourly heatmap and demand/supply tests pending |
-| [03 — Business implications](03_business_insights.ipynb) | Flexible consumption and procurement savings | Planned |
+| [03 — Business implications](03_business_insights.ipynb) | Flexible consumption and procurement savings | November profile-based scenario calculated; full-year backtest pending |
+| 04 — Future work | Day-ahead price forecasting | Research roadmap only |
 
 ## Key findings
 
@@ -64,7 +65,29 @@ See [01 — Monthly price analysis](01_monthly_price_analysis.ipynb) for the sen
 
 The [monthly follow-up](01_monthly_price_analysis.ipynb) uses 24 months of data: summer prices fell about 13%, wind rose about 35%, and demand fell about 5%. Both December transitions had higher wind and lower European gas benchmark prices. Exploratory four-predictor monthly OLS has an in-sample R² of 0.781; wind is negatively associated with price and gas positively, with specification sensitivity. Extend this analysis to higher-frequency data over the full 2024–2025 period using multivariable regression. Estimate the conditional association between a 1 GW decrease in wind generation and wholesale prices, accounting for electricity demand, solar output, natural gas prices, cross-border electricity flows, temperature and calendar effects where reliable data are available. Use day-ahead forecasts where possible, distinguish forecast-based analysis from retrospective analysis, and report uncertainty and robustness checks. This higher-frequency extension has not yet been executed.
 
-For businesses with flexible electricity consumption, a subsequent application is to quantify potential procurement savings from shifting eligible workloads to lower-priced hours. Actual savings depend on tariff structure, procurement contracts and operational constraints.
+## Business application: flexible electricity consumption
+
+[03 — Business implications](03_business_insights.ipynb) evaluates a hypothetical shift of 10 MWh from weekday 17:00 to weekend 17:00 using saved observed November group-average wholesale prices. Energy consumption is unchanged.
+
+| November | Weekday price at 17:00 | Weekend price at 17:00 | Modeled gross savings for 10 MWh |
+|---|---:|---:|---:|
+| 2024 | €229.46/MWh | €132.25/MWh | €972.10 (42.4% of modeled baseline) |
+| 2025 | €183.11/MWh | €139.21/MWh | €439.00 (24.0% of modeled baseline) |
+
+These are scenario estimates for the flexible wholesale energy component only, not actual business savings or a full-year backtest. Weekend capacity and workload flexibility are assumed. Spot-price pass-through, tariffs, taxes, staffing and operating constraints determine actual savings.
+
+Notebook 03 also provides a reproducible 2025 full-year simulation comparing a fixed 17:00 schedule, a schedule learned from 2024 prices, and daily scheduling using published day-ahead prices. Equal energy use is enforced. The live API retrieval failed at DNS resolution on 2026-12-01; the annual simulation has not been executed on market data. Its code includes daily, monthly and strategy-level CSV export for Tableau.
+
+## Future work — day-ahead price forecasting
+
+This is a research roadmap, not a completed model. The present project focuses on descriptive analysis and business scheduling using published prices. A future forecasting study could:
+
+1. Define the prediction cutoff before the day-ahead auction and the target (next-day delivery-hour prices).
+2. Collect historical prices, calendar features and only weather, demand and generation forecasts available at the cutoff.
+3. Compare seasonal-naive baselines with LightGBM or other regression models using chronological rolling validation.
+4. Evaluate MAE and RMSE on a held-out period, report performance during price spikes, and test whether forecast-based scheduling improves net procurement costs.
+
+No model has been trained or validated and no forecast accuracy is claimed. Forecasting is distinct from scheduling after prices are published.
 
 ## Reproduce the analysis
 
@@ -73,6 +96,6 @@ Run each notebook from top to bottom with Python, pandas and Matplotlib; the mon
 - [00 — Annual overview](00_annual_overview.ipynb)
 - [01 — Monthly price analysis](01_monthly_price_analysis.ipynb)
 - [02 — Weekday and weekend analysis](02_weekday_weekend_analysis.ipynb)
-- [03 — Business implications (planned)](03_business_insights.ipynb)
+- [03 — Business implications](03_business_insights.ipynb)
 
-Existing saved outputs were preserved during the reorganization; the source API was not rerun.
+Existing saved outputs were preserved. A fresh source API request failed at DNS resolution on 2026-12-01; the original market data were not refreshed. The new business example uses previously saved observations.
