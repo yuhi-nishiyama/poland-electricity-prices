@@ -1,5 +1,7 @@
 # Electricity prices in Poland (2024–2025)
 
+**[Business brief (PDF, one page)](reports/poland-electricity-business-brief.pdf)**
+
 **When is electricity expensive, why does it change, and how can businesses save?**
 
 ## Read the results
