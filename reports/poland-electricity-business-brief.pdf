@@ -1,0 +1,86 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F 4 0 R /B 5 0 R /J 6 0 R >> >> /Contents 9 0 R /Annots [10 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type0 /BaseFont /HeiseiKakuGo-W5 /Encoding /UniJIS-UCS2-H /DescendantFonts [7 0 R] >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /HeiseiKakuGo-W5 /CIDSystemInfo << /Registry (Adobe) /Ordering (Japan1) /Supplement 2 >> /FontDescriptor 8 0 R /DW 1000 /W [1 95 500] >>
+endobj
+8 0 obj
+<< /Type /FontDescriptor /FontName /HeiseiKakuGo-W5 /Flags 4 /FontBBox [-92 -250 1010 922] /ItalicAngle 0 /Ascent 752 /Descent -221 /CapHeight 737 /StemV 114 >>
+endobj
+9 0 obj
+<< /Length 2799 >>
+stream
+0.08 0.17 0.28 rg 0 704 595 138 re f
+BT /B 10 Tf 1 1 1 rg 1 0 0 1 38 802 Tm (BUSINESS INSIGHT  /  02 DEC 2026) Tj ET
+BT /B 25 Tf 1 1 1 rg 1 0 0 1 38 763 Tm (Poland electricity prices) Tj ET
+BT /F 14 Tf 1 1 1 rg 1 0 0 1 38 737 Tm (When should businesses use electricity?) Tj ET
+BT /F 9 Tf 0.80 0.87 0.91 rg 1 0 0 1 38 716 Tm (2024-2025 | Wholesale market | Independent research) Tj ET
+0.92 0.96 0.96 rg 38 628 255 60 re f
+BT /B 24 Tf 0.02 0.43 0.45 rg 1 0 0 1 50 655 Tm (+8.3%) Tj ET
+BT /F 9 Tf 0.33 0.40 0.47 rg 1 0 0 1 50 638 Tm (2025 mean price vs 2024) Tj ET
+0.92 0.96 0.96 rg 302 628 255 60 re f
+BT /B 24 Tf 0.02 0.43 0.45 rg 1 0 0 1 314 655 Tm (55.1%) Tj ET
+BT /F 9 Tf 0.33 0.40 0.47 rg 1 0 0 1 314 638 Tm (Maximum modeled saving) Tj ET
+BT /B 13 Tf 0.08 0.17 0.28 rg 1 0 0 1 38 602 Tm (Modeled wholesale energy cost index \(2025\)) Tj ET
+BT /F 10 Tf 0.13 0.20 0.28 rg 1 0 0 1 38 578 Tm (Reference cost) Tj ET
+0.90 0.93 0.94 rg 205 576 255 10 re f
+0.02 0.43 0.45 rg 205 576 255 10 re f
+BT /B 10 Tf 0.08 0.17 0.28 rg 1 0 0 1 471 577 Tm (100) Tj ET
+BT /F 10 Tf 0.13 0.20 0.28 rg 1 0 0 1 38 555 Tm (Best modeled result) Tj ET
+0.90 0.93 0.94 rg 205 553 255 10 re f
+0.02 0.43 0.45 rg 205 553 114.495 10 re f
+BT /B 10 Tf 0.08 0.17 0.28 rg 1 0 0 1 471 554 Tm (44.9) Tj ET
+BT /B 15 Tf 0.08 0.17 0.28 rg 1 0 0 1 38 514 Tm (What the data shows) Tj ET
+BT /F 11 Tf 0.13 0.20 0.28 rg 1 0 0 1 38 492 Tm (Low wind output was associated with higher wholesale prices.) Tj ET
+BT /F 11 Tf 0.13 0.20 0.28 rg 1 0 0 1 38 475 Tm (Weekend nights were more expensive than midday.) Tj ET
+BT /F 11 Tf 0.13 0.20 0.28 rg 1 0 0 1 38 458 Tm (Solar generation is almost absent at night.) Tj ET
+BT /B 15 Tf 0.08 0.17 0.28 rg 1 0 0 1 38 429 Tm (What businesses can test) Tj ET
+BT /F 11 Tf 0.13 0.20 0.28 rg 1 0 0 1 38 407 Tm (Move flexible equipment use to lower-price hours.) Tj ET
+BT /F 11 Tf 0.13 0.20 0.28 rg 1 0 0 1 38 390 Tm (Check day-ahead prices before scheduling operations.) Tj ET
+BT /F 11 Tf 0.13 0.20 0.28 rg 1 0 0 1 38 373 Tm (Track energy cost per unit of output and operational constraints.) Tj ET
+0.78 0.84 0.87 rg 38 47 519 1 re f
+BT /F 9 Tf 0.33 0.40 0.47 rg 1 0 0 1 38 137 Tm (Index: reference cost = 100; maximum reported reduction = 55.1%.) Tj ET
+BT /F 9 Tf 0.33 0.40 0.47 rg 1 0 0 1 38 124 Tm (Model savings concern wholesale energy only, not the total bill.) Tj ET
+BT /F 9 Tf 0.33 0.40 0.47 rg 1 0 0 1 38 111 Tm (Associations do not establish causality. Sources: Energy-Charts;) Tj ET
+BT /F 9 Tf 0.33 0.40 0.47 rg 1 0 0 1 38 98 Tm (ENTSO-E / Ember / IMF-FRED \(monthly snapshot\).) Tj ET
+BT /F 8 Tf 0.02 0.43 0.45 rg 1 0 0 1 38 64 Tm (Research & code: github.com/yuhi-nishiyama/poland-electricity-prices) Tj ET
+BT /F 9 Tf 0.33 0.40 0.47 rg 1 0 0 1 38 29 Tm (Independent research  |  Yuhi Nishiyama) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [38 58 557 78] /Border [0 0 0] /A << /S /URI /URI (https://github.com/yuhi-nishiyama/poland-electricity-prices) >> >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000275 00000 n 
+0000000345 00000 n 
+0000000420 00000 n 
+0000000546 00000 n 
+0000000746 00000 n 
+0000000922 00000 n 
+0000003772 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+3943
+%%EOF
