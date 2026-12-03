@@ -93,7 +93,7 @@ def main():
                  "01_monthly_price_methods.ipynb", "02_weekday_weekend_methods.ipynb"]
     report = {}
     for name in notebooks:
-        nb = nbformat.read(ROOT / name, as_version=4)
+        nb = nbformat.read(ROOT / "methods" / name, as_version=4)
         nb.cells.insert(0, nbformat.v4.new_code_cell(
             "import sys; sys.path.insert(0, 'scripts')\nimport run_research; run_research.install()\n%matplotlib inline"))
         # Preserve the original files and write fresh executed copies separately.

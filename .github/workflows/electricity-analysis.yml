@@ -8,6 +8,7 @@ on:
       - 'scripts/run_research.py'
       - 'scripts/fetch_monthly_energy.py'
       - '*.ipynb'
+      - 'methods/*.ipynb'
       - 'data/monthly_energy_snapshot_2024_2025.csv'
   schedule:
     - cron: '17 2 25 * *'
